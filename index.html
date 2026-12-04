@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Developed by siahsneaka -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Listen to the Sunday service from John G. Lake Ministries, live or on replay.">
+  <title>Sunday Service | John G. Lake Ministries</title>
+  <link rel="icon" href="artwork.png">
+  <link rel="apple-touch-icon" href="artwork.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+  <script defer src="waveform.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <section class="player" aria-labelledby="title" data-mode="unknown" data-playing="false" data-loading="false"
+      data-stream="https://resi.media/0UKAAj/Manifest.m3u8">
+      <img class="logo" src="jglm-logo.png" width="744" height="194" alt="John G. Lake Ministries">
+
+      <div class="heading">
+        <p class="badge" id="badge"><i aria-hidden="true"></i><span id="mode">Sunday audio</span></p>
+        <h1 id="title">Sunday Service</h1>
+        <p id="subtitle">Dominion Life Church</p>
+      </div>
+
+      <div class="visual" aria-hidden="true"><div class="waveform"></div></div>
+
+      <div class="timeline">
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Playback position" disabled>
+        <div class="times" aria-hidden="true">
+          <span id="elapsed">0:00</span><span id="duration">--:--</span>
+        </div>
+      </div>
+
+      <div class="transport" role="group" aria-label="Playback controls">
+        <button type="button" class="skip" id="rewind" aria-label="Back 15 seconds" disabled>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path class="ring" d="M7 21a13 13 0 1 0 13-13"/>
+            <path class="ring" d="M24.5 3.5 20 8l4.5 4.5"/>
+            <text x="20" y="25.2">15</text>
+          </svg>
+        </button>
+        <button type="button" class="play" id="play" aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7.6v16.8a1.4 1.4 0 0 0 2.1 1.2l13.4-8.4a1.4 1.4 0 0 0 0-2.4L13.1 6.4A1.4 1.4 0 0 0 11 7.6Z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="7" width="5.5" height="18" rx="1.6"/><rect x="18.5" y="7" width="5.5" height="18" rx="1.6"/></svg>
+        </button>
+        <button type="button" class="skip" id="forward" aria-label="Forward 15 seconds" disabled>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path class="ring" d="M33 21a13 13 0 1 1-13-13"/>
+            <path class="ring" d="M15.5 3.5 20 8l-4.5 4.5"/>
+            <text x="20" y="25.2">15</text>
+          </svg>
+        </button>
+      </div>
+
+      <div class="footer">
+        <p id="status" role="status">Connecting…</p>
+        <button type="button" id="go-live" hidden><i aria-hidden="true"></i>Jump to live</button>
+      </div>
+
+      <audio id="audio" preload="none" crossorigin="anonymous" playsinline hidden></audio>
+      <noscript><p class="noscript">Turn on JavaScript to listen.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>
